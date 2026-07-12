@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prabal Dalal — Portfolio</title>
+<meta name="description" content="Prabal Dalal — Civil engineer building toward management. Resume, projects, internships and certifications.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EFEAD9;
+    --paper-deep:#E4DCC4;
+    --ink:#211D17;
+    --ink-soft:#5B5648;
+    --line:#B7AD93;
+    --line-soft:#CCC3A9;
+    --blue:#2B4A6F;
+    --blue-soft:#3E5F86;
+    --rust:#C1481D;
+    --rust-soft:#D97F55;
+    --gold:#A9822F;
+    --silver:#767065;
+    --max:1120px;
+    --radius:2px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Source Serif 4', Georgia, serif;
+    font-size:17px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.font-display{
+    font-family:'Space Grotesk', sans-serif;
+    color:var(--ink);
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+  .mono{ font-family:'IBM Plex Mono', monospace; }
+  a{ color:inherit; text-decoration:none; }
+  img,svg{ display:block; max-width:100%; }
+  ul{ margin:0; padding:0; list-style:none; }
+  p{ margin:0; }
+
+  ::selection{ background:var(--blue); color:var(--paper); }
+
+  :focus-visible{
+    outline:2px solid var(--rust);
+    outline-offset:3px;
+  }
+
+  /* faint drafting grid, fixed across whole page */
+  .grid-overlay{
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(43,74,111,0.05) 0 1px, transparent 1px 88px),
+      repeating-linear-gradient(90deg, rgba(43,74,111,0.05) 0 1px, transparent 1px 88px);
+  }
+
+  .wrap{ max-width:var(--max); margin:0 auto; padding:0 28px; position:relative; z-index:1; }
+
+  /* ---------- Title block header ---------- */
+  header.titleblock{
+    position:sticky; top:0; z-index:50;
+    background:rgba(239,234,217,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1.5px solid var(--ink);
+  }
+  .titleblock-inner{
+    max-width:var(--max); margin:0 auto; padding:0 28px;
+    height:64px; display:flex; align-items:center; gap:24px;
+  }
+  .brand{ display:flex; align-items:center; gap:10px; font-family:'Space Grotesk',sans-serif; font-weight:600; letter-spacing:0.02em; font-size:15px; white-space:nowrap; }
+  .brand svg{ width:30px; height:30px; flex:none; }
+
+  nav.nav{ display:flex; gap:2px; margin-left:8px; flex:1; }
+  nav.nav a{
+    position:relative;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px; letter-spacing:0.06em; text-transform:uppercase;
+    color:var(--ink-soft);
+    padding:10px 12px;
+    transition:color .2s ease;
+  }
+  nav.nav a .num{ color:var(--line); margin-right:6px; }
+  nav.nav a::after{
+    content:""; position:absolute; left:12px; right:12px; bottom:6px; height:2px;
+    background:var(--rust); transform:scaleX(0); transform-origin:left;
+    transition:transform .25s ease;
+  }
+  nav.nav a:hover{ color:var(--ink); }
+  nav.nav a.active{ color:var(--ink); }
+  nav.nav a.active::after{ transform:scaleX(1); }
+
+  .sheet-meta{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--ink-soft);
+    letter-spacing:0.06em; white-space:nowrap; border-left:1px solid var(--line); padding-left:16px;
+  }
+  #sheetCounter{ color:var(--rust); font-weight:600; }
+
+  .nav-toggle{
+    display:none; width:34px; height:34px; border:1px solid var(--ink); background:transparent;
+    border-radius:var(--radius); cursor:pointer; margin-left:8px; position:relative; flex:none;
+  }
+  .nav-toggle span, .nav-toggle span::before, .nav-toggle span::after{
+    content:""; position:absolute; left:7px; right:7px; height:2px; background:var(--ink);
+  }
+  .nav-toggle span{ top:16px; }
+  .nav-toggle span::before{ top:-6px; }
+  .nav-toggle span::after{ top:6px; }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative; overflow:hidden;
+    padding:72px 0 0;
+    border-bottom:1.5px solid var(--ink);
+  }
+  .hero-inner{ max-width:var(--max); margin:0 auto; padding:0 28px; position:relative; z-index:2; }
+  .meta-strip{
+    font-family:'IBM Plex Mono', monospace; font-size:12.5px; letter-spacing:0.1em; text-transform:uppercase;
+    color:var(--ink-soft); margin-bottom:26px; display:flex; gap:10px; flex-wrap:wrap; align-items:center;
+  }
+  .meta-strip .dot{ color:var(--line); }
+
+  h1.name{
+    font-size:clamp(52px, 10vw, 108px);
+    line-height:0.94; font-weight:700; letter-spacing:-0.02em;
+    max-width:12ch;
+  }
+  .hero .role{
+    font-family:'Space Grotesk', sans-serif; font-weight:500;
+    font-size:clamp(18px, 2.4vw, 24px); color:var(--blue);
+    margin-top:22px; max-width:34ch;
+  }
+  .hero .summary{
+    margin-top:20px; max-width:56ch; color:var(--ink-soft); font-size:17px;
+  }
+
+  .cta-row{ display:flex; gap:14px; flex-wrap:wrap; margin-top:34px; }
+  .btn{
+    font-family:'IBM Plex Mono', monospace; font-size:13px; letter-spacing:0.05em; text-transform:uppercase;
+    padding:13px 22px; border-radius:var(--radius); border:1.5px solid var(--ink);
+    display:inline-flex; align-items:center; gap:8px; transition:all .2s ease;
+  }
+  .btn-primary{ background:var(--ink); color:var(--paper); }
+  .btn-primary:hover{ background:var(--blue); border-color:var(--blue); }
+  .btn-ghost{ background:transparent; color:var(--ink); }
+  .btn-ghost:hover{ background:var(--ink); color:var(--paper); }
+
+  .contact-row{
+    margin-top:28px; display:flex; gap:22px; flex-wrap:wrap;
+    font-family:'IBM Plex Mono', monospace; font-size:13px; color:var(--ink-soft);
+  }
+  .contact-row a{ border-bottom:1px solid var(--line); transition:border-color .2s, color .2s; }
+  .contact-row a:hover{ color:var(--rust); border-color:var(--rust); }
+
+  .hero-art{
+    position:absolute; right:-4%; top:50%; transform:translateY(-46%);
+    width:46%; max-width:560px; opacity:0.9; z-index:1; color:var(--blue);
+    mix-blend-mode:multiply;
+  }
+  .compass{ transform-origin:center; animation:spin 90s linear infinite; }
+  @media (prefers-reduced-motion:reduce){ .compass{ animation:none; } }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+
+  .dim-strip{
+    margin-top:56px; padding:16px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    font-family:'IBM Plex Mono', monospace; font-size:12.5px; letter-spacing:0.05em; color:var(--ink-soft);
+    display:flex; flex-wrap:wrap; gap:10px 22px; align-items:center;
+  }
+  .dim-strip strong{ color:var(--ink); font-weight:600; }
+  .dim-strip .sep{ color:var(--rust); }
+
+  .sheet-index{
+    max-width:var(--max); margin:0 auto; padding:14px 28px 22px;
+    font-family:'IBM Plex Mono', monospace; font-size:11.5px; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--line); display:flex; gap:18px; flex-wrap:wrap; position:relative; z-index:2;
+  }
+  .sheet-index a{ color:var(--ink-soft); transition:color .2s; }
+  .sheet-index a:hover{ color:var(--rust); }
+
+  /* ---------- Generic sheet section ---------- */
+  section.sheet{ padding:88px 0; border-bottom:1.5px solid var(--ink); position:relative; z-index:1; }
+  section.sheet.alt{ background:var(--paper-deep); }
+  .sheet-head{ margin-bottom:48px; }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace; font-size:12.5px; letter-spacing:0.12em; text-transform:uppercase;
+    color:var(--rust); display:block; margin-bottom:10px;
+  }
+  .sheet-head h2{ font-size:clamp(30px,4vw,44px); font-weight:700; }
+  .sheet-head h2 .subtitle{ font-weight:400; color:var(--ink-soft); }
+
+  .reveal{ opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease; }
+  .reveal.is-visible{ opacity:1; transform:none; }
+  @media (prefers-reduced-motion:reduce){ .reveal{ opacity:1; transform:none; transition:none; } }
+
+  /* ---------- Resume ---------- */
+  .summary-block{
+    max-width:70ch; font-size:18px; color:var(--ink); padding-left:20px;
+    border-left:3px solid var(--blue); margin-bottom:46px;
+  }
+  .block-label{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.1em; text-transform:uppercase;
+    color:var(--ink-soft); margin-bottom:14px; display:block;
+  }
+  .skills-row{ display:flex; flex-wrap:wrap; gap:10px; margin-bottom:52px; }
+  .tag{
+    font-family:'IBM Plex Mono', monospace; font-size:13px; letter-spacing:0.03em;
+    border:1px solid var(--ink); border-radius:var(--radius); padding:8px 14px; background:var(--paper);
+  }
+  section.alt .tag{ background:var(--paper-deep); }
+  .tag.blue{ border-color:var(--blue); color:var(--blue); }
+
+  .table-wrap{ overflow-x:auto; margin-bottom:52px; border:1px solid var(--ink); }
+  table.edu{ width:100%; border-collapse:collapse; min-width:560px; }
+  table.edu th, table.edu td{
+    text-align:left; padding:14px 18px; font-size:14.5px; border-bottom:1px solid var(--line-soft);
+  }
+  table.edu th{
+    font-family:'IBM Plex Mono', monospace; font-size:11.5px; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--ink-soft); background:var(--paper-deep); border-bottom:1.5px solid var(--ink);
+  }
+  section.alt table.edu th{ background:var(--paper); }
+  table.edu tr:last-child td{ border-bottom:none; }
+  table.edu td.degree{ font-family:'Space Grotesk',sans-serif; font-weight:600; }
+  table.edu td.score{ font-family:'IBM Plex Mono', monospace; color:var(--blue); }
+
+  .card-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:2px; background:var(--ink); margin-bottom:52px; border:1px solid var(--ink); }
+  .card{ background:var(--paper); padding:26px; }
+  section.alt .card{ background:var(--paper-deep); }
+  .card h3{ font-size:17px; font-weight:600; margin-bottom:6px; }
+  .card .card-meta{ font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--rust); margin-bottom:12px; display:block; letter-spacing:0.04em; }
+  .card p{ color:var(--ink-soft); font-size:15px; }
+  .card-link{
+    display:inline-block; margin-top:14px; font-family:'IBM Plex Mono', monospace; font-size:12px;
+    letter-spacing:0.04em; color:var(--blue); border-bottom:1px solid var(--blue-soft); transition:color .2s, border-color .2s;
+  }
+  .card-link:hover{ color:var(--rust); border-color:var(--rust); }
+
+  .interests-row{ display:flex; flex-wrap:wrap; gap:22px; }
+  .interests-row span{ font-family:'IBM Plex Mono', monospace; font-size:13.5px; color:var(--ink-soft); }
+  .interests-row span::before{ content:"— "; color:var(--rust); }
+
+  /* ---------- Projects ---------- */
+  .project-card{
+    border:1.5px solid var(--ink); background:var(--paper); padding:40px; position:relative;
+  }
+  section.alt .project-card{ background:var(--paper); }
+  .project-top{ display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap; margin-bottom:22px; }
+  .project-card h3{ font-size:26px; font-weight:700; max-width:26ch; }
+  .location-tag{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.05em; color:var(--blue);
+    border:1px solid var(--blue); border-radius:var(--radius); padding:6px 12px; white-space:nowrap; height:fit-content;
+  }
+  .stat-row{ display:grid; grid-template-columns:repeat(3,1fr); gap:2px; background:var(--line-soft); margin:26px 0; border:1px solid var(--line-soft); }
+  .stat{ background:var(--paper); padding:18px 20px; }
+  .stat .num{ font-family:'Space Grotesk',sans-serif; font-size:26px; font-weight:700; color:var(--rust); display:block; }
+  .stat .label{ font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:var(--ink-soft); }
+  .project-card p.desc{ color:var(--ink-soft); max-width:70ch; margin-bottom:22px; font-size:16px; }
+  .tool-row{ display:flex; gap:10px; flex-wrap:wrap; }
+
+  /* ---------- Internships (timeline) ---------- */
+  .timeline{ position:relative; padding-left:32px; }
+  .timeline::before{ content:""; position:absolute; left:6px; top:6px; bottom:6px; width:1.5px; background:var(--line); }
+  .tl-item{ position:relative; padding-bottom:44px; }
+  .tl-item:last-child{ padding-bottom:0; }
+  .tl-item::before{
+    content:""; position:absolute; left:-32px; top:4px; width:13px; height:13px; border-radius:50%;
+    background:var(--paper); border:2.5px solid var(--rust);
+  }
+  .tl-date{ font-family:'IBM Plex Mono', monospace; font-size:12.5px; color:var(--rust); letter-spacing:0.05em; margin-bottom:6px; display:block; }
+  .tl-item h3{ font-size:20px; font-weight:700; margin-bottom:4px; }
+  .tl-role{ font-family:'IBM Plex Mono', monospace; font-size:13px; color:var(--blue); margin-bottom:12px; display:block; }
+  .tl-item p{ color:var(--ink-soft); max-width:64ch; font-size:15.5px; }
+
+  /* ---------- Certifications ---------- */
+  .cert-row{ display:flex; gap:48px; flex-wrap:wrap; align-items:flex-start; margin-bottom:64px; }
+  .cert-text{ flex:1; min-width:280px; }
+  .cert-text h3{ font-size:22px; font-weight:700; margin-bottom:8px; }
+  .cert-text .issuer{ font-family:'IBM Plex Mono', monospace; font-size:13px; color:var(--ink-soft); }
+  .stamp{ width:150px; height:150px; color:var(--rust); flex:none; mix-blend-mode:multiply; transform:rotate(-9deg); }
+
+  .medal-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:2px; background:var(--ink); border:1px solid var(--ink); }
+  .medal{ background:var(--paper-deep); padding:28px 22px; text-align:left; }
+  .medal svg{ width:34px; height:34px; margin-bottom:14px; }
+  .medal .medal-title{ font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:15px; margin-bottom:4px; }
+  .medal .medal-sub{ font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--ink-soft); }
+
+  /* ---------- Footer ---------- */
+  footer.titleblock-footer{ padding:56px 0 40px; position:relative; z-index:1; }
+  .footer-grid{ display:flex; justify-content:space-between; gap:40px; flex-wrap:wrap; margin-bottom:40px; }
+  .footer-col h4{
+    font-family:'IBM Plex Mono', monospace; font-size:11.5px; letter-spacing:0.1em; text-transform:uppercase;
+    color:var(--ink-soft); margin-bottom:14px;
+  }
+  .footer-col a, .footer-col p{ display:block; font-size:14.5px; margin-bottom:8px; color:var(--ink); }
+  .footer-col a{ transition:color .2s; }
+  .footer-col a:hover{ color:var(--rust); }
+  .footer-bottom{
+    border-top:1px solid var(--line); padding-top:22px; display:flex; justify-content:space-between;
+    flex-wrap:wrap; gap:12px; font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--ink-soft);
+    letter-spacing:0.04em;
+  }
+
+  /* ---------- Mobile ---------- */
+  @media (max-width:860px){
+    .titleblock-inner{ height:58px; }
+    nav.nav{
+      position:fixed; top:58px; left:0; right:0; bottom:0; flex-direction:column; gap:0;
+      background:var(--paper); padding:18px 28px; transform:translateX(100%); transition:transform .3s ease;
+      overflow-y:auto;
+    }
+    body.nav-open nav.nav{ transform:translateX(0); }
+    nav.nav a{ padding:16px 0; font-size:15px; border-bottom:1px solid var(--line-soft); }
+    nav.nav a::after{ display:none; }
+    .sheet-meta{ display:none; }
+    .nav-toggle{ display:block; }
+    .hero-art{ display:none; }
+    .card-grid{ grid-template-columns:1fr; }
+    .stat-row{ grid-template-columns:1fr; }
+    .medal-grid{ grid-template-columns:1fr; }
+    .project-top{ flex-direction:column; }
+    .cert-row{ flex-direction:column-reverse; }
+    section.sheet{ padding:64px 0; }
+    .hero{ padding-top:56px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="grid-overlay" aria-hidden="true"></div>
+
+<header class="titleblock">
+  <div class="titleblock-inner">
+    <a href="#home" class="brand">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="20" y="25" text-anchor="middle" font-family="'Space Grotesk',sans-serif" font-weight="700" font-size="15" fill="currentColor">PD</text></svg>
+      <span>Prabal Dalal</span>
+    </a>
+    <nav class="nav" id="siteNav">
+      <a href="#home" data-target="home"><span class="num">01</span>Home</a>
+      <a href="#resume" data-target="resume"><span class="num">02</span>Resume</a>
+      <a href="#projects" data-target="projects"><span class="num">03</span>Projects</a>
+      <a href="#internships" data-target="internships"><span class="num">04</span>Internships</a>
+      <a href="#certifications" data-target="certifications"><span class="num">05</span>Certifications</a>
+    </nav>
+    <div class="sheet-meta"><span id="sheetCounter">01</span> / 05</div>
+    <button class="nav-toggle" id="navToggle" aria-label="Open navigation" aria-expanded="false"><span></span></button>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============ HOME ============ -->
+  <section id="home" class="hero">
+    <div class="hero-inner">
+      <p class="meta-strip">DRAWING SET <span class="dot">·</span> REV A <span class="dot">·</span> 2026 <span class="dot">·</span> SCALE N.T.S.</p>
+      <h1 class="name">PRABAL<br>DALAL</h1>
+      <p class="role">Civil engineer, building toward management.</p>
+      <p class="summary">Ambitious and driven, with a strong pull toward leadership, strategic thinking and problem solving. A B.Tech in Civil Engineering gives me a technical foundation for analysing challenges and designing practical solutions — now sharpened by a PGDM to lead initiatives, contribute to organisational goals and take on work that combines innovation, teamwork and impact.</p>
+      <div class="cta-row">
+        <a href="#resume" class="btn btn-primary">View Resume</a>
+        <a href="#projects" class="btn btn-ghost">See Projects</a>
+      </div>
+      <div class="contact-row">
+        <a href="mailto:prabaldalal@imthyderabad.edu.in">prabaldalal@imthyderabad.edu.in</a>
+        <a href="tel:+918284835579">+91 82848 35579</a>
+        <a href="http://www.linkedin.com/in/prabal-dalal-10590a36a" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+    </div>
+
+    <svg class="hero-art" viewBox="0 0 400 400" aria-hidden="true">
+      <g class="compass">
+        <circle cx="200" cy="140" r="92" fill="none" stroke="currentColor" stroke-width="1"/>
+        <circle cx="200" cy="140" r="70" fill="none" stroke="currentColor" stroke-width="1"/>
+        <line x1="200" y1="30" x2="200" y2="250" stroke="currentColor" stroke-width="1"/>
+        <line x1="90" y1="140" x2="310" y2="140" stroke="currentColor" stroke-width="1"/>
+        <path d="M200 40 L210 80 L200 68 L190 80 Z" fill="currentColor"/>
+        <text x="200" y="26" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="13" fill="currentColor">N</text>
+      </g>
+      <path d="M20 340 C 90 300, 150 360, 220 310 S 340 330, 380 290" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M20 365 C 90 330, 150 385, 220 340 S 340 358, 380 320" fill="none" stroke="currentColor" stroke-width="1" opacity="0.5"/>
+      <text x="20" y="392" font-family="'IBM Plex Mono',monospace" font-size="10" letter-spacing="1.5" fill="currentColor">RD WIDENING — SLAPPER–TATTAPANI, H.P.</text>
+    </svg>
+
+    <div class="wrap">
+      <div class="dim-strip">
+        <span><strong>PGDM</strong> '27</span><span class="sep">·</span>
+        <span><strong>B.Tech Civil</strong> '24</span><span class="sep">·</span>
+        <span><strong>300+</strong> buildings surveyed</span><span class="sep">·</span>
+        <span><strong>National</strong> rower</span><span class="sep">·</span>
+        <span><strong>8 months</strong> internship experience</span>
+      </div>
+    </div>
+    <div class="sheet-index">
+      <a href="#home">01 Home</a><a href="#resume">02 Resume</a><a href="#projects">03 Projects</a><a href="#internships">04 Internships</a><a href="#certifications">05 Certifications</a>
+    </div>
+  </section>
+
+  <!-- ============ RESUME ============ -->
+  <section id="resume" class="sheet">
+    <div class="wrap">
+      <div class="sheet-head reveal">
+        <span class="eyebrow">Sheet 02 / 05</span>
+        <h2>Resume <span class="subtitle">— Specifications</span></h2>
+      </div>
+
+      <span class="block-label reveal">Professional Summary</span>
+      <p class="summary-block reveal">Ambitious and driven individual with a strong passion for leadership, strategic thinking and problem solving. Equipped with a B.Tech in Civil Engineering, bringing a technical foundation along with the ability to analyse challenges, design practical solutions and lead initiatives effectively — looking to further develop these skills and take on opportunities that combine innovation, teamwork and impact.</p>
+
+      <span class="block-label reveal">Tools &amp; Skills</span>
+      <div class="skills-row reveal">
+        <span class="tag blue">SQL</span>
+        <span class="tag blue">AutoCAD</span>
+        <span class="tag blue">STAAD Pro</span>
+        <span class="tag blue">Canva</span>
+      </div>
+
+      <span class="block-label reveal">Educational Qualifications</span>
+      <div class="table-wrap reveal">
+        <table class="edu">
+          <thead>
+            <tr><th>Degree</th><th>Institute</th><th>Passing Year</th><th>CGPA / %</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="degree">PGDM</td><td>IMT, Hyderabad</td><td>2027</td><td class="score">6.91</td></tr>
+            <tr><td class="degree">B.Tech (Civil)</td><td>Chandigarh College of Engineering &amp; Technology</td><td>2024</td><td class="score">7.12</td></tr>
+            <tr><td class="degree">XII</td><td>D.A.V Sr. Sec. School, Chandigarh</td><td>2019</td><td class="score">68.20%</td></tr>
+            <tr><td class="degree">X</td><td>K.R. Mangalam World School, Gurgaon</td><td>2017</td><td class="score">6.80</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <span class="block-label reveal">Positions of Responsibility — IMT Hyderabad, 2025–Present</span>
+      <div class="card-grid reveal">
+        <div class="card">
+          <h3>Member — Athflex Committee</h3>
+          <span class="card-meta">Gym Admin</span>
+          <p>Overseeing daily operations, member coordination and smooth execution of fitness activities.</p>
+        </div>
+        <div class="card">
+          <h3>Member — Mercatus, Opuskriya Club</h3>
+          <span class="card-meta">Content &amp; Design</span>
+          <p>Creating content and design for club events, ensuring seamless coordination end to end.</p>
+        </div>
+      </div>
+
+      <span class="block-label reveal">Interests</span>
+      <div class="interests-row reveal">
+        <span>Working Out</span><span>E-Sports</span><span>Travelling</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROJECTS ============ -->
+  <section id="projects" class="sheet alt">
+    <div class="wrap">
+      <div class="sheet-head reveal">
+        <span class="eyebrow">Sheet 03 / 05</span>
+        <h2>Projects <span class="subtitle">— Site Study</span></h2>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-top">
+          <h3>Rapid Visual Screening (RVS) of Masonry &amp; RCC Buildings</h3>
+          <span class="location-tag">Chandigarh · Mohali · Panchkula</span>
+        </div>
+        <div class="stat-row">
+          <div class="stat"><span class="num">300+</span><span class="label">Buildings Assessed</span></div>
+          <div class="stat"><span class="num">Pre-EQ</span><span class="label">Seismic Vulnerability Study</span></div>
+          <div class="stat"><span class="num">2D/3D</span><span class="label">Documentation</span></div>
+        </div>
+        <p class="desc">A group project at Chandigarh College of Engineering and Technology: a pre-earthquake seismic vulnerability assessment of 300+ buildings across Chandigarh, Mohali and Panchkula using RVS methodology. The work spanned on-site inspections, data collection and structural analysis, closing with 2D/3D documentation that evaluated risk and recommended mitigation strategies for urban resilience.</p>
+        <div class="tool-row">
+          <span class="tag">AutoCAD</span>
+          <span class="tag">STAAD Pro</span>
+          <span class="tag">On-site Inspection</span>
+          <span class="tag">RVS Methodology</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ INTERNSHIPS ============ -->
+  <section id="internships" class="sheet">
+    <div class="wrap">
+      <div class="sheet-head reveal">
+        <span class="eyebrow">Sheet 04 / 05</span>
+        <h2>Internships <span class="subtitle">— Field Reports</span></h2>
+      </div>
+
+      <div class="timeline">
+        <div class="tl-item reveal">
+          <span class="tl-date">Jun '23 – Jul '23</span>
+          <h3>DCC Buildcon Pvt. Ltd.</h3>
+          <span class="tl-role">Site Engineer · Industrial Training</span>
+          <p>Completed industrial training on the improvement and widening of the Slapper–Tattapani road project in Himachal Pradesh — actively contributing to 2D drawings, 3D visualisations and on-site supervision through regular site visits.</p>
+        </div>
+        <div class="tl-item reveal">
+          <span class="tl-date">Jan '24 – Apr '24</span>
+          <h3>DCC Buildcon Pvt. Ltd.</h3>
+          <span class="tl-role">Site Engineer</span>
+          <p>Supervised on-site activities for the improvement and widening of the Slapper–Tattapani road project in Himachal Pradesh, ensuring effective execution and monitoring of construction work.</p>
+        </div>
+        <div class="tl-item reveal">
+          <span class="tl-date">Apr '26 – Jun '26</span>
+          <h3>Visionaize</h3>
+          <span class="tl-role">Sales &amp; Marketing Intern · B2B</span>
+          <p>Supported the sales and marketing function at a B2B company over a three-month internship, helping build out website content, case studies, reports and presentations.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CERTIFICATIONS ============ -->
+  <section id="certifications" class="sheet alt">
+    <div class="wrap">
+      <div class="sheet-head reveal">
+        <span class="eyebrow">Sheet 05 / 05</span>
+        <h2>Certifications <span class="subtitle">— Approvals &amp; Awards</span></h2>
+      </div>
+
+      <div class="cert-row reveal">
+        <div class="cert-text">
+          <span class="block-label">Certification</span>
+          <h3>Writing Skills Certification</h3>
+          <span class="issuer">Harvard ManageMentor · 2025</span>
+        </div>
+        <svg class="stamp" viewBox="0 0 200 200" role="img" aria-label="Certified stamp, Harvard ManageMentor, 2025">
+          <defs>
+            <path id="stampArc" d="M 100,100 m -76,0 a 76,76 0 1,1 152,0 a 76,76 0 1,1 -152,0"/>
+          </defs>
+          <circle cx="100" cy="100" r="90" fill="none" stroke="currentColor" stroke-width="2.5"/>
+          <circle cx="100" cy="100" r="72" fill="none" stroke="currentColor" stroke-width="1.25"/>
+          <text font-family="'IBM Plex Mono',monospace" font-size="11.5" letter-spacing="3.5" fill="currentColor">
+            <textPath href="#stampArc" xlink:href="#stampArc" startOffset="2%">CERTIFIED · WRITING SKILLS · VERIFIED ·</textPath>
+          </text>
+          <g transform="translate(100,102)">
+            <path d="M -22,20 L 0,-24 L 22,20 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+            <circle cx="0" cy="-24" r="4" fill="currentColor"/>
+            <text y="36" text-anchor="middle" font-family="'Space Grotesk',sans-serif" font-size="16" font-weight="700" letter-spacing="1.5" fill="currentColor">2025</text>
+          </g>
+        </svg>
+      </div>
+
+      <span class="block-label reveal">Additional Certifications — Coursera</span>
+      <div class="card-grid reveal">
+        <div class="card">
+          <h3>Optimization for Decision Making</h3>
+          <span class="card-meta">University of Minnesota · Nov 2025</span>
+          <p>Online course on applying optimization techniques to decision-making problems, authorized by the University of Minnesota and offered through Coursera.</p>
+          <a class="card-link" href="https://coursera.org/verify/X45VTRLJ15PI" target="_blank" rel="noopener">Verify ↗</a>
+        </div>
+        <div class="card">
+          <h3>Measure and Optimize Social Media Marketing Campaigns</h3>
+          <span class="card-meta">Meta · Jun 2026</span>
+          <p>Online course on measuring and optimizing social media marketing campaigns, authorized by Meta and offered through Coursera.</p>
+          <a class="card-link" href="https://coursera.org/verify/2OGVFUYGJWWC" target="_blank" rel="noopener">Verify ↗</a>
+        </div>
+      </div>
+
+      <span class="block-label reveal">Achievements</span>
+      <div class="medal-grid reveal">
+        <div class="medal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="1.6"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 L6 21 L12 18 L18 21 L15.5 14"/></svg>
+          <span class="medal-title">National Qualifier — Rowing</span>
+          <span class="medal-sub">Representing Chandigarh at the Nationals</span>
+        </div>
+        <div class="medal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.6"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 L6 21 L12 18 L18 21 L15.5 14"/></svg>
+          <span class="medal-title">Gold Medal</span>
+          <span class="medal-sub">Chandigarh State Rowing Championship</span>
+        </div>
+        <div class="medal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--silver)" stroke-width="1.6"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 L6 21 L12 18 L18 21 L15.5 14"/></svg>
+          <span class="medal-title">Silver Medal</span>
+          <span class="medal-sub">Chandigarh State Rowing Championship</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="titleblock-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="mailto:prabaldalal@imthyderabad.edu.in">prabaldalal@imthyderabad.edu.in</a>
+        <a href="tel:+918284835579">+91 82848 35579</a>
+        <a href="http://www.linkedin.com/in/prabal-dalal-10590a36a" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+      <div class="footer-col">
+        <h4>Sheet Index</h4>
+        <a href="#home">01 · Home</a>
+        <a href="#resume">02 · Resume</a>
+        <a href="#projects">03 · Projects</a>
+        <a href="#internships">04 · Internships</a>
+        <a href="#certifications">05 · Certifications</a>
+      </div>
+      <div class="footer-col">
+        <h4>Note</h4>
+        <p>Currently pursuing a PGDM at IMT Hyderabad.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>DRAWN BY: PRABAL DALAL</span>
+      <span>REV A · 2026</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const nav = document.getElementById('siteNav');
+  navToggle.addEventListener('click', () => {
+    const open = document.body.classList.toggle('nav-open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    document.body.classList.remove('nav-open');
+    navToggle.setAttribute('aria-expanded', 'false');
+  }));
+
+  // Scroll-margin so fixed header doesn't cover section tops
+  document.querySelectorAll('main section[id]').forEach(s => { s.style.scrollMarginTop = '64px'; });
+
+  // Scrollspy: active nav link + sheet counter
+  const navLinks = Array.from(nav.querySelectorAll('a'));
+  const sheetNums = { home:'01', resume:'02', projects:'03', internships:'04', certifications:'05' };
+  const counter = document.getElementById('sheetCounter');
+  const sections = Array.from(document.querySelectorAll('main section[id]'));
+
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        navLinks.forEach(a => a.classList.toggle('active', a.dataset.target === id));
+        counter.textContent = sheetNums[id] || '01';
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
+  sections.forEach(s => spy.observe(s));
+
+  // Reveal-on-scroll
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+</script>
+
+</body>
+</html>
